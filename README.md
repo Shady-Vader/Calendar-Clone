@@ -1,70 +1,130 @@
-# Getting Started with Create React App
+# 🗓️ Google Calendar Clone — React, Hooks, Context API & Tailwind CSS
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully functional **Google Calendar Clone** built using **React.js**, **React Hooks**, **React Context API**, and **Tailwind CSS**.  
+This project replicates key features of Google Calendar — including creating, editing, deleting, and hiding events — with a modern, responsive UI powered by Tailwind CSS.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+-  **Create, Edit, Delete, and Hide Events** — Add new events, modify existing ones, or remove them with ease.  
+-  **Recurring and Overlapping Event Handling** — Detects and manages conflicting or repeating events gracefully.  
+-  **State Management via React Context API** — Centralized state sharing between all components without prop drilling.  
+-  **Responsive, Google-like Design** — Built entirely with Tailwind CSS for clean, adaptive layouts.  
+-  **Dynamic Calendar Generation** — Automatically generates calendar views for the current month and highlights today’s date.  
+-  **Modular Components** — Easily reusable React components for scalability and clarity.  
+-  **Smooth Animations and Interactions** — Transition effects and hover states implemented using Tailwind’s built-in utilities.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🏗️ Project Architecture
+src/
+├── components/
+│ ├── Header.jsx # Displays app logo, current month/year
+│ ├── Day.jsx # Renders each day in the calendar grid
+│ ├── Event.jsx # Displays individual event details
+│ ├── NewEvent.jsx # Modal/form to add new events
+│
+├── context/
+│ ├── ContextWrapper.jsx # Global state provider using React Context API
+│
+├── util.js # Shared utility functions like getMonth() & getCurrentClass()
+│
+├── App.js # Root component, manages layout & logic
+├── index.js # Application entry point
+├── index.css # Tailwind CSS entry file
+└── reportWebVitals.js
 
-### `npm test`
+**Core technologies:**
+- ⚛️ **React 19** — Component-based UI development  
+- 🪝 **React Hooks** — Functional and stateful logic  
+- 🧠 **Context API** — Global state management  
+- 💨 **Tailwind CSS 3/4** — Utility-first CSS for styling  
+- 🧰 **CRACO** — Configuration override for PostCSS and Tailwind in CRA  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Business Logic & Edge Cases
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 🕓 Event Management
+- **Create Event:** Adds a new event object to the state and re-renders the calendar.
+- **Edit Event:** Updates an existing event’s details using the unique event ID.
+- **Delete Event:** Removes the event from state and UI.
+- **Hide Event:** Temporarily hides events without deleting data.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 🔁 Recurring & Overlap Handling
+- **Recurring Events:** Supports repetitive scheduling (daily, weekly, monthly).
+- **Overlap Conflicts:** Detects time overlaps and adjusts event placement in the UI to prevent visual clutter.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🎬 Animations & Interactions
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Smooth hover and fade animations via Tailwind’s transition utilities.
+- Interactive modals for adding/editing events.
+- Subtle scaling and opacity transitions for day/event cards.
+- Focus and active states for accessibility.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🧰 Setup Instructions
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 1️⃣ Clone the repository
+git clone https://github.com/Shady-Vader/Calendar-Clone/
+cd calendar-clone
 
-## Learn More
+### 2️⃣ Install dependencies
+If you’re using Yarn:
+yarn install
+Or npm:
+npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 3️⃣ Configure Tailwind CSS (for CRA + CRACO setup)
+Ensure you have:
+tailwind.config.js
+postcss.config.js
+Correct craco.config.js (for PostCSS overrides)
+If missing, initialize them:
+npx tailwindcss init -p
+In src/index.css:
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+Start the development server
+yarn start
+Your app will be available at http://localhost:3000
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+## Future Enhancements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Here are some potential improvements and advanced features planned for future versions of the project:
 
-### Analyzing the Bundle Size
+- **Google OAuth Integration**  
+  Enable user authentication and personalized calendar sync using Google accounts.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- **Cloud Sync (Firebase / Supabase)**  
+  Store and sync events in real-time across devices using cloud databases.
 
-### Making a Progressive Web App
+- **Mobile Calendar View**  
+  Implement responsive layouts optimized for mobile and tablet screens.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- **Week / Day View Switching**  
+  Allow users to toggle between monthly, weekly, and daily views for better event visualization.
 
-### Advanced Configuration
+- **AI Event Suggestions**  
+  Introduce natural language processing to automatically create events from user text (e.g., “Meeting at 4 PM tomorrow”).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **Drag-and-Drop Event Rescheduling**  
+  Let users drag events on the calendar to change dates or times intuitively.
 
-### Deployment
+- **ICS File Import / Export**  
+  Support importing and exporting calendar events using the standard `.ics` file format.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- **Reminders & Notifications**  
+  Add in-app or browser notifications for upcoming events.
 
-### `npm run build` fails to minify
+- **Dark Mode Toggle**  
+  Provide a seamless switch between light and dark themes using Tailwind’s dark mode utilities.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Collaborative Sharing**  
+  Enable multiple users to share, view, or edit shared calendars.
